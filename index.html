@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt 集合</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="页面导航">
+        <a class="brand" href="#" aria-label="Prompt 集合首页">
+          <span class="brand-mark">P</span>
+          <span>
+            <strong>Prompt 集合</strong>
+            <small>精选、整理、即取即用</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#collection">集合</a>
+          <a href="#categories">分类</a>
+          <a href="#updates">更新</a>
+        </nav>
+
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换深浅色">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="workspace" aria-labelledby="pageTitle">
+          <div class="intro-panel">
+            <div class="title-row">
+              <div>
+                <p class="eyebrow">Prompt Library</p>
+                <h1 id="pageTitle">把好用的 prompt 放在顺手的位置</h1>
+              </div>
+              <div class="summary-card" aria-label="集合统计">
+                <strong id="visibleCount">12</strong>
+                <span>条可用 prompt</span>
+              </div>
+            </div>
+
+            <div class="search-area">
+              <label class="search-box" for="searchInput">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="搜索写作、代码、复盘、运营..." autocomplete="off" />
+              </label>
+              <button class="clear-button" id="clearSearch" type="button">清空</button>
+            </div>
+
+            <div class="category-strip" id="categories" aria-label="Prompt 分类">
+              <button class="chip is-active" type="button" data-filter="all">全部</button>
+              <button class="chip" type="button" data-filter="writing">写作</button>
+              <button class="chip" type="button" data-filter="code">代码</button>
+              <button class="chip" type="button" data-filter="research">研究</button>
+              <button class="chip" type="button" data-filter="business">运营</button>
+              <button class="chip" type="button" data-filter="personal">个人</button>
+              <button class="chip" type="button" data-filter="favorite">收藏</button>
+            </div>
+          </div>
+
+          <section class="content-grid" id="collection">
+            <div class="prompt-list" id="promptList" aria-live="polite"></div>
+
+            <aside class="side-panel" aria-label="集合侧栏">
+              <section class="focus-block">
+                <div class="block-heading">
+                  <span>今日推荐</span>
+                  <strong>深度拆解</strong>
+                </div>
+                <p>
+                  让模型先列出关键假设、反例和证据缺口，再进入正式输出。适合研究、竞品分析和复杂决策。
+                </p>
+              </section>
+
+              <section class="quick-start">
+                <h2>快速入口</h2>
+                <button class="quick-item" type="button" data-quick="brief">写一份项目简报</button>
+                <button class="quick-item" type="button" data-quick="review">做一次代码审查</button>
+                <button class="quick-item" type="button" data-quick="learn">整理学习路线</button>
+              </section>
+
+              <section class="updates" id="updates">
+                <h2>最近更新</h2>
+                <ul>
+                  <li><span>新增</span> 面向用户访谈的追问框架</li>
+                  <li><span>优化</span> 代码解释 prompt 的输出结构</li>
+                  <li><span>收录</span> 周复盘与目标拆解模板</li>
+                </ul>
+              </section>
+            </aside>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+    <template id="promptCardTemplate">
+      <article class="prompt-card">
+        <div class="card-topline">
+          <span class="category-pill"></span>
+          <button class="favorite-button" type="button" aria-label="收藏 prompt">☆</button>
+        </div>
+        <h2></h2>
+        <p class="description"></p>
+        <div class="prompt-preview"></div>
+        <div class="card-actions">
+          <button class="copy-button" type="button">复制 prompt</button>
+          <span class="meta"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
